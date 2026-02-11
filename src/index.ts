@@ -16,6 +16,17 @@ type RefreshTokenResponse = {
   token_type: string;
 };
 
+function getResponseErrorMessage(data: unknown, fallback: string): string {
+  if (typeof data === "object" && data !== null && "message" in data) {
+    const message = (data as { message?: unknown }).message;
+    if (typeof message === "string" && message.length > 0) {
+      return message;
+    }
+  }
+
+  return fallback;
+}
+
 class StravaApiClient {
   private readonly clientId?: string;
   private readonly clientSecret?: string;
@@ -124,9 +135,9 @@ class StravaApiClient {
       return this.get<T>(path, queryParams, true);
     }
 
-    const data = (await response.json()) as T | { message?: string };
+    const data: unknown = await response.json();
     if (!response.ok) {
-      const errorMessage = "message" in data && data.message ? data.message : `HTTP ${response.status}`;
+      const errorMessage = getResponseErrorMessage(data, `HTTP ${response.status}`);
       throw new Error(`Strava API request failed: ${errorMessage}`);
     }
 
@@ -161,7 +172,7 @@ const getActivityStreamsInputSchema = z.object({
 
 const server = new Server(
   {
-    name: "strava-mcp-server",
+    name: "strava-mcp",
     version: "0.1.0"
   },
   {

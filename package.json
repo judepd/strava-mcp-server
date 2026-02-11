@@ -1,11 +1,11 @@
 {
-  "name": "strava-mcp-server",
+  "name": "strava-mcp",
   "version": "0.1.0",
   "description": "Model Context Protocol server for Strava APIs",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "strava-mcp-server": "dist/index.js"
+    "strava-mcp": "dist/index.js"
   },
   "files": [
     "dist",
@@ -14,12 +14,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/judepd/strava-mcp-server.git"
+    "url": "git+https://github.com/judepd/strava-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/judepd/strava-mcp-server/issues"
+    "url": "https://github.com/judepd/strava-mcp/issues"
   },
-  "homepage": "https://github.com/judepd/strava-mcp-server#readme",
+  "homepage": "https://github.com/judepd/strava-mcp#readme",
   "publishConfig": {
     "access": "public"
   },

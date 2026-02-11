@@ -78,7 +78,38 @@ npm run build
 npm start
 ```
 
-## Use with an MCP client
+## Use with Codex CLI
+
+1. Build the server:
+
+```bash
+npm run build
+```
+
+2. Add this MCP server to Codex:
+
+```bash
+codex mcp add strava \
+  --env STRAVA_CLIENT_ID=YOUR_CLIENT_ID \
+  --env STRAVA_CLIENT_SECRET=YOUR_CLIENT_SECRET \
+  --env STRAVA_REFRESH_TOKEN=YOUR_REFRESH_TOKEN \
+  -- node /absolute/path/to/strava-mcp/dist/index.js
+```
+
+3. Verify configuration:
+
+```bash
+codex mcp list
+codex mcp get strava
+```
+
+4. Remove it later if needed:
+
+```bash
+codex mcp remove strava
+```
+
+## Use with another MCP client
 
 Example MCP server config:
 
@@ -106,7 +137,7 @@ From the `strava-mcp` folder:
 git init
 git add .
 git commit -m "Initial Strava MCP server"
-gh repo create strava-mcp-server --public --source=. --remote=origin --push
+gh repo create strava-mcp --public --source=. --remote=origin --push
 ```
 
 If you do not use GitHub CLI:
@@ -115,7 +146,7 @@ If you do not use GitHub CLI:
 2. Add remote and push:
 
 ```bash
-git remote add origin git@github.com:<your-org-or-user>/strava-mcp-server.git
+git remote add origin git@github.com:<your-org-or-user>/strava-mcp.git
 git branch -M main
 git push -u origin main
 ```
